@@ -321,6 +321,7 @@ export type VenomButtonProps = {
     reach?: number
     cursor?: "glove" | "arrow" | "native"
     autoplay?: boolean
+    fullWidth?: boolean
     onClick?: () => void
     advanced?: Partial<Advanced>
     style?: CSSProperties
@@ -340,6 +341,7 @@ function __OriginkitBase_VenomButton(props: VenomButtonProps) {
         reach = 140,
         cursor = "glove",
         autoplay = true,
+        fullWidth = false,
         onClick,
         style,
         className,
@@ -1074,7 +1076,7 @@ function __OriginkitBase_VenomButton(props: VenomButtonProps) {
 
     const btnTypography: CSSProperties = {
         height: btnHeight,
-        padding: `0 ${pad}px`,
+        padding: fullWidth ? "0 16px" : `0 ${pad}px`,
         fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Inter, system-ui, sans-serif",
         fontSize: 16,
         fontWeight: 600,
@@ -1089,7 +1091,8 @@ function __OriginkitBase_VenomButton(props: VenomButtonProps) {
             className={className}
             style={{
                 position: "relative",
-                display: "inline-flex",
+                display: fullWidth ? "flex" : "inline-flex",
+                width: fullWidth ? "100%" : undefined,
                 alignItems: "center",
                 justifyContent: "center",
                 ...style,
@@ -1132,6 +1135,10 @@ function __OriginkitBase_VenomButton(props: VenomButtonProps) {
                     style={{
                         position: "relative",
                         zIndex: 20,
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        width: fullWidth ? "calc(100% - 640px)" : undefined,
                         pointerEvents: "auto",
                         borderRadius: 9999,
                         border: 0,

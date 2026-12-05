@@ -148,13 +148,13 @@ export function NavsoulHome() {
           <div className="relative mt-4 hidden flex-1 md:block">
             <div className="pointer-events-none absolute inset-x-0 top-2 flex h-[clamp(190px,24vw,300px)] justify-center">
               <div className="pointer-events-auto h-full w-[clamp(340px,58vw,720px)]">
-                <TechText text="Nahilist" fontFamily={'"Segoe Script", "Brush Script MT", cursive'} fontWeight={500} fontSize={260} letterSpacing={-0.1} color="#171717" accentColor="#525252" reveal="letter" intro="assemble" introDuration={1.8} clickKick guides={false} style={{}} />
+                <TechText text="Himanshu" fontFamily={'"Segoe Script", "Brush Script MT", cursive'} fontWeight={500} fontSize={260} letterSpacing={-0.1} color="#171717" accentColor="#525252" reveal="letter" intro="assemble" introDuration={1.8} clickKick guides={false} style={{}} />
               </div>
             </div>
 
             <div onPointerEnter={movePortraitReveal} onPointerDown={movePortraitReveal} onPointerMove={movePortraitReveal} className="hero-portrait absolute bottom-0 left-1/2 z-10 h-[62vh] w-[clamp(350px,32vw,448px)] -translate-x-1/2 translate-y-6 select-none">
-              <Image src="/pic-remove-background.webp" alt={personal.name} fill fetchPriority="high" sizes="(min-width: 768px) 448px, 208px" className="pointer-events-none object-contain object-bottom grayscale" />
-              <Image src="/pic-remove-background.webp" alt="" aria-hidden="true" fill sizes="(min-width: 768px) 448px, 208px" className="portrait-color-layer pointer-events-none object-contain object-bottom" />
+              <Image src="/pic-remove-background.webp" alt={personal.name} fill loading="eager" fetchPriority="high" sizes="(min-width: 768px) 448px, 208px" className="pointer-events-none object-contain object-bottom grayscale" />
+              <Image src="/pic-remove-background.webp" alt="" aria-hidden="true" fill loading="eager" sizes="(min-width: 768px) 448px, 208px" className="portrait-color-layer pointer-events-none object-contain object-bottom" />
             </div>
 
             <div className="absolute bottom-2 left-0 z-20">
@@ -175,17 +175,18 @@ export function NavsoulHome() {
           </div>
 
           <div className="flex flex-1 flex-col justify-center md:hidden">
-            <div className="h-36 w-full"><TechText text="Nahilist" fontFamily={'"Segoe Script", "Brush Script MT", cursive'} fontWeight={500} fontSize={180} letterSpacing={-0.1} color="#171717" intro="assemble" guides={false} style={{}} /></div>
+            <div className="h-36 w-full"><TechText text="Himanshu" fontFamily={'"Segoe Script", "Brush Script MT", cursive'} fontWeight={500} fontSize={180} letterSpacing={-0.1} color="#171717" intro="assemble" guides={false} style={{}} /></div>
             <div onPointerDown={movePortraitReveal} onPointerMove={movePortraitReveal} className="hero-portrait relative mx-auto -mt-1 h-60 w-52 select-none">
-              <Image src="/pic-remove-background.webp" alt={personal.name} fill fetchPriority="high" sizes="(min-width: 768px) 448px, 208px" className="object-contain object-bottom grayscale" />
-              <Image src="/pic-remove-background.webp" alt="" aria-hidden="true" fill sizes="(min-width: 768px) 448px, 208px" className="portrait-color-layer object-contain object-bottom" />
+              <Image src="/pic-remove-background.webp" alt={personal.name} fill loading="eager" fetchPriority="high" sizes="(min-width: 768px) 448px, 208px" className="object-contain object-bottom grayscale" />
+              <Image src="/pic-remove-background.webp" alt="" aria-hidden="true" fill loading="eager" sizes="(min-width: 768px) 448px, 208px" className="portrait-color-layer object-contain object-bottom" />
             </div>
             <div className="mt-2 text-center"><h1 className="text-2xl font-semibold">Software Engineer</h1><p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-neutral-500">Building digital products that are fast, reliable, and user-focused.</p></div>
             <div className="mx-auto mt-8 grid w-full max-w-sm grid-cols-2 gap-2.5">
-              <div className="flex items-center justify-center">
+              <div className="flex w-full items-center justify-center">
                 <VenomButton
                   label="Collaborate"
                   size={44}
+                  fullWidth
                   font={{ fontSize: "14px", fontWeight: 600 }}
                   onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
                 />
@@ -231,7 +232,7 @@ export function NavsoulHome() {
               <span className="relative size-8 overflow-hidden rounded-full bg-neutral-800">
                 <Image src="/pic-remove-background.webp" alt="" fill sizes="32px" className="object-cover object-top grayscale" />
               </span>
-              Nahilist
+              Himanshu
             </Link>
             {socialLinks.map(({ label, href, icon: Icon }) => (
               <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="group relative isolate inline-flex h-11 items-center justify-between gap-1.5 rounded-full bg-white py-1.5 pl-3 pr-1.5 text-xs font-semibold shadow-[0_12px_24px_-12px_rgba(0,0,0,0.55)] ring-1 ring-black/5 after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:translate-x-[2px] after:translate-y-[2px] after:rounded-full after:border after:border-black sm:gap-3 sm:pl-4 sm:text-sm">
@@ -283,7 +284,7 @@ export function NavsoulHome() {
             className="flex h-full w-[83vw] max-w-[360px] flex-col border-l border-white/15 bg-[#090909] px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] text-white shadow-[-24px_0_70px_rgba(0,0,0,0.28)]"
           >
             <div className="flex items-center justify-between">
-              <span className="text-xl font-bold tracking-tight">Nahilist</span>
+              <span className="text-xl font-bold tracking-tight">Himanshu</span>
               <button
                 ref={closeMenuButtonRef}
                 type="button"
