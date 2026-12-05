@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, BriefcaseBusiness, ChevronDown, Clock3, Home, Mail, Menu, Sparkles, X } from "lucide-react";
 import { GithubIcon, InstagramIcon, LinkedinIcon } from "@/components/Icons";
 import TechText from "@/components/TechText";
+import VenomButton from "@/components/VenomButton";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
 import { projects } from "@/lib/projects";
 
@@ -159,7 +160,13 @@ export function NavsoulHome() {
             <div className="absolute bottom-2 left-0 z-20">
               <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">Software Engineer</h1>
               <p className="mt-2 max-w-xs text-sm leading-relaxed text-neutral-500">Building digital products that are fast, reliable, and user-focused.</p>
-              <a href="#contact" className="group relative isolate mt-5 inline-flex items-center gap-3 rounded-full bg-white py-2.5 pl-6 pr-2.5 shadow-[0_10px_28px_-10px_rgba(0,0,0,0.45)] ring-1 ring-black/5 after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:translate-x-[2px] after:translate-y-[2px] after:rounded-full after:border after:border-black"><span className="font-semibold">Let&apos;s collaborate</span><ArrowBubble /></a>
+              <div className="mt-5">
+                <VenomButton
+                  label="Let's collaborate"
+                  size={50}
+                  onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+                />
+              </div>
             </div>
 
             <div className="absolute bottom-2 right-0 z-20 flex flex-col gap-3">
@@ -175,7 +182,14 @@ export function NavsoulHome() {
             </div>
             <div className="mt-2 text-center"><h1 className="text-2xl font-semibold">Software Engineer</h1><p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-neutral-500">Building digital products that are fast, reliable, and user-focused.</p></div>
             <div className="mx-auto mt-8 grid w-full max-w-sm grid-cols-2 gap-2.5">
-              <a href="#contact" className="group relative isolate flex h-11 items-center justify-between rounded-full bg-white py-1.5 pl-4 pr-1.5 text-sm font-semibold shadow-[0_10px_24px_-12px_rgba(0,0,0,0.55)] ring-1 ring-black/5 after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:translate-x-[2px] after:translate-y-[2px] after:rounded-full after:border after:border-black">Collaborate<ArrowBubble /></a>
+              <div className="flex items-center justify-center">
+                <VenomButton
+                  label="Collaborate"
+                  size={44}
+                  font={{ fontSize: "14px", fontWeight: 600 }}
+                  onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+                />
+              </div>
               {socialLinks.map(({ label, href, icon: Icon }) => <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="group relative isolate flex h-11 items-center justify-between rounded-full bg-white py-1.5 pl-3 pr-1.5 text-sm font-semibold shadow-[0_10px_24px_-12px_rgba(0,0,0,0.55)] ring-1 ring-black/5 after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:translate-x-[2px] after:translate-y-[2px] after:rounded-full after:border after:border-black"><span className="flex min-w-0 items-center gap-2"><Icon className="size-4 shrink-0" /><span className="truncate">{label}</span></span><ArrowBubble /></a>)}
             </div>
           </div>
