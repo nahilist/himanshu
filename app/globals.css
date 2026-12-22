@@ -68,8 +68,4 @@ html {
   background: rgba(23, 23, 23, 0.5);
 }
 
-/* Image rendering and browser paint optimization */
-img {
-  content-visibility: auto;
-}
 

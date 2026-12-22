@@ -168,8 +168,8 @@ export function NavsoulHome() {
 
           <div className="flex flex-1 flex-col justify-center md:hidden">
             <div className="h-36 w-full"><TechText text="Himanshu" fontFamily={'"Segoe Script", "Brush Script MT", cursive'} fontWeight={500} fontSize={180} letterSpacing={-0.1} color="#171717" intro="assemble" guides={false} style={{}} /></div>
-            <div className="relative mx-auto -mt-1 h-60 w-52 select-none">
-              <Image src="/himanshu-profile.webp" alt={personal.name} fill loading="eager" fetchPriority="high" sizes="(min-width: 768px) 448px, 208px" className="object-contain object-bottom" />
+            <div className="mx-auto -mt-1 flex h-60 w-52 shrink-0 select-none items-end justify-center">
+              <Image src="/himanshu-profile.webp" alt={personal.name} width={208} height={234} loading="eager" fetchPriority="high" sizes="208px" className="h-auto w-full object-contain" />
             </div>
             <div className="mt-2 text-center"><h1 className="text-2xl font-semibold">Software Engineer</h1><p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-neutral-500">Building digital products that are fast, reliable, and user-focused.</p></div>
             <div className="mx-auto mt-8 grid w-full max-w-sm grid-cols-2 gap-2.5">
