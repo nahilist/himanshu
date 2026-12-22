@@ -14,7 +14,7 @@ export default function PortfolioPage() {
             name: SITE.personName,
             alternateName: SITE.name,
             url: absoluteUrl("/"),
-            image: absoluteUrl("/pic-remove-background.webp"),
+            image: absoluteUrl("/himanshu-profile.webp"),
             jobTitle: SITE.role,
             email: `mailto:${SITE.email}`,
             sameAs: [SITE.github, SITE.linkedin, SITE.medium],

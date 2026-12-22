@@ -118,13 +118,6 @@ export function NavsoulHome() {
     };
   }, []);
 
-  const movePortraitReveal = (event: React.PointerEvent<HTMLDivElement>) => {
-    const portrait = event.currentTarget;
-    const bounds = portrait.getBoundingClientRect();
-    portrait.style.setProperty("--portrait-x", `${event.clientX - bounds.left}px`);
-    portrait.style.setProperty("--portrait-y", `${event.clientY - bounds.top}px`);
-  };
-
   return (
     <main className="navsoul-page min-h-screen w-full p-3 sm:p-5 md:p-6">
       <div className="relative overflow-hidden rounded-[1.75rem] bg-white shadow-[0_30px_80px_-30px_rgba(0,0,0,0.25)] md:rounded-[2.25rem]">
@@ -152,9 +145,8 @@ export function NavsoulHome() {
               </div>
             </div>
 
-            <div onPointerEnter={movePortraitReveal} onPointerDown={movePortraitReveal} onPointerMove={movePortraitReveal} className="hero-portrait absolute bottom-0 left-1/2 z-10 h-[62vh] w-[clamp(350px,32vw,448px)] -translate-x-1/2 translate-y-6 select-none">
-              <Image src="/pic-remove-background.webp" alt={personal.name} fill loading="eager" fetchPriority="high" sizes="(min-width: 768px) 448px, 208px" className="pointer-events-none object-contain object-bottom grayscale" />
-              <Image src="/pic-remove-background.webp" alt="" aria-hidden="true" fill loading="eager" sizes="(min-width: 768px) 448px, 208px" className="portrait-color-layer pointer-events-none object-contain object-bottom" />
+            <div className="absolute bottom-0 left-1/2 z-10 h-[62vh] w-[clamp(350px,32vw,448px)] -translate-x-1/2 translate-y-6 select-none">
+              <Image src="/himanshu-profile.webp" alt={personal.name} fill loading="eager" fetchPriority="high" sizes="(min-width: 768px) 448px, 208px" className="pointer-events-none object-contain object-bottom" />
             </div>
 
             <div className="absolute bottom-2 left-0 z-20">
@@ -176,9 +168,8 @@ export function NavsoulHome() {
 
           <div className="flex flex-1 flex-col justify-center md:hidden">
             <div className="h-36 w-full"><TechText text="Himanshu" fontFamily={'"Segoe Script", "Brush Script MT", cursive'} fontWeight={500} fontSize={180} letterSpacing={-0.1} color="#171717" intro="assemble" guides={false} style={{}} /></div>
-            <div onPointerDown={movePortraitReveal} onPointerMove={movePortraitReveal} className="hero-portrait relative mx-auto -mt-1 h-60 w-52 select-none">
-              <Image src="/pic-remove-background.webp" alt={personal.name} fill loading="eager" fetchPriority="high" sizes="(min-width: 768px) 448px, 208px" className="object-contain object-bottom grayscale" />
-              <Image src="/pic-remove-background.webp" alt="" aria-hidden="true" fill loading="eager" sizes="(min-width: 768px) 448px, 208px" className="portrait-color-layer object-contain object-bottom" />
+            <div className="relative mx-auto -mt-1 h-60 w-52 select-none">
+              <Image src="/himanshu-profile.webp" alt={personal.name} fill loading="eager" fetchPriority="high" sizes="(min-width: 768px) 448px, 208px" className="object-contain object-bottom" />
             </div>
             <div className="mt-2 text-center"><h1 className="text-2xl font-semibold">Software Engineer</h1><p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-neutral-500">Building digital products that are fast, reliable, and user-focused.</p></div>
             <div className="mx-auto mt-8 grid w-full max-w-sm grid-cols-2 gap-2.5">
@@ -230,7 +221,7 @@ export function NavsoulHome() {
             </a>
             <Link href="/" className="inline-flex h-11 items-center gap-2 rounded-full bg-neutral-950 py-1.5 pl-1.5 pr-3 text-xs font-semibold text-white shadow-[0_12px_24px_-12px_rgba(0,0,0,0.65)] sm:gap-2.5 sm:pr-4 sm:text-sm">
               <span className="relative size-8 overflow-hidden rounded-full bg-neutral-800">
-                <Image src="/pic-remove-background.webp" alt="" fill sizes="32px" className="object-cover object-top grayscale" />
+                <Image src="/himanshu-profile.webp" alt="" fill sizes="32px" className="object-cover object-top" />
               </span>
               Himanshu
             </Link>

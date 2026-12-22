@@ -43,51 +43,6 @@ html {
     #d3d4d4;
 }
 
-.hero-portrait {
-  --portrait-x: 50%;
-  --portrait-y: 45%;
-}
-
-.portrait-color-layer {
-  opacity: 0;
-  -webkit-mask-image: radial-gradient(
-    circle 150px at var(--portrait-x) var(--portrait-y),
-    #000 0,
-    #000 70px,
-    transparent 150px
-  );
-  mask-image: radial-gradient(
-    circle 150px at var(--portrait-x) var(--portrait-y),
-    #000 0,
-    #000 70px,
-    transparent 150px
-  );
-  transition: opacity 300ms ease-out;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .hero-portrait:hover .portrait-color-layer {
-    opacity: 1;
-  }
-}
-
-@media (hover: none), (pointer: coarse) {
-  .portrait-color-layer {
-    opacity: 0;
-  }
-
-  .hero-portrait:active .portrait-color-layer {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .portrait-color-layer {
-    transition: none;
-  }
-}
-
-
 ::selection {
   background-color: #fef3c7;
   color: #171717;

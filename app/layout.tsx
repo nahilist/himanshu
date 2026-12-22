@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import MouseEffects from "@/components/MouseEffects";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -61,19 +60,6 @@ export default function RootLayout({
     >
       <body className="min-h-full w-full bg-white text-neutral-900">
         {children}
-        <MouseEffects
-          interactionMode="sniper"
-          color="#ffffff"
-          showLabel={false}
-          style={{
-            position: "fixed",
-            inset: 0,
-            pointerEvents: "none",
-            overflow: "hidden",
-            zIndex: 9999,
-            mixBlendMode: "difference",
-          }}
-        />
       </body>
     </html>
   );
