@@ -42,16 +42,16 @@ function ArrowBubble() {
   );
 }
 
-function SectionHeading({ children, backdrop, align = "center", dark = false }: { children: React.ReactNode; backdrop: string; align?: "left" | "center"; dark?: boolean }) {
+function SectionHeading({ children, backdrop, align = "center", dark = false, backdropFontSize = "clamp(3.5rem, 12vw, 11rem)", backdropClassName = "" }: { children: React.ReactNode; backdrop: string; align?: "left" | "center"; dark?: boolean; backdropFontSize?: string; backdropClassName?: string }) {
   return (
     <div className={`relative ${align === "center" ? "flex justify-center" : ""}`}>
-      <span aria-hidden="true" className={`pointer-events-none absolute ${align === "center" ? "left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" : "left-0 top-1/2 -translate-y-1/2"} select-none whitespace-nowrap font-extrabold uppercase tracking-tight ${dark ? "text-white/[0.04]" : "text-black/[0.04]"}`} style={{ fontSize: "clamp(3.5rem, 12vw, 11rem)" }}>{backdrop}</span>
-      <h2 className="relative text-3xl font-bold uppercase tracking-tight sm:text-4xl md:text-5xl"><span>/</span>{children}</h2>
+      <span aria-hidden="true" className={`pointer-events-none absolute ${align === "center" ? "left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" : "left-0 top-1/2 -translate-y-1/2"} select-none whitespace-nowrap font-sans font-extrabold uppercase leading-none tracking-[-0.04em] ${dark ? "text-white opacity-[0.045]" : "text-black/[0.04]"} ${backdropClassName}`} style={{ fontSize: backdropFontSize }}>{backdrop}</span>
+      <h2 className={`relative z-10 text-3xl font-bold uppercase tracking-tight sm:text-4xl md:text-5xl ${dark ? "text-white" : ""}`}><span>/</span>{children}</h2>
     </div>
   );
 }
 
-export function NavsoulHome() {
+export function HimuHome() {
   const [activeSkill, setActiveSkill] = useState(0);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
@@ -197,14 +197,14 @@ export function NavsoulHome() {
           </div>
         </section>
 
-        <section id="skills" className="relative px-5 py-16 sm:px-8 sm:py-20 md:px-10 md:py-28">
-          <SectionHeading backdrop="Skills" align="left">Skills</SectionHeading>
-          <div className="mt-10 sm:mt-14">{skills.map((skill, index) => { const active = activeSkill === index; return <div key={skill.title} className={`rounded-2xl transition-colors ${active ? "bg-neutral-800 text-white" : "border-b border-black/10"}`}><button type="button" aria-expanded={active} onClick={() => setActiveSkill(active ? -1 : index)} className="flex w-full items-center justify-between gap-4 px-2 py-5 text-left sm:px-6 sm:py-6"><span className="text-2xl font-semibold uppercase tracking-tight sm:text-3xl md:text-4xl">{skill.title}</span><span className={`flex size-9 shrink-0 items-center justify-center rounded-full ${active ? "bg-white text-black" : "text-black"}`}><ChevronDown className={`size-5 transition-transform ${active ? "rotate-180" : ""}`} /></span></button>{active && <div className="px-2 pb-7 sm:px-6 sm:pb-8"><p className="max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">{skill.description}</p><div className="mt-4 flex flex-wrap gap-2">{skill.skills.map((item) => <span key={item} className="rounded-full border border-white/15 px-3 py-1 text-xs text-white/75">{item}</span>)}</div></div>}</div>; })}</div>
+        <section id="skills" className="relative overflow-x-clip px-5 pb-16 pt-24 sm:px-8 sm:pb-20 sm:pt-28 md:px-10 md:pb-28 md:pt-36">
+          <SectionHeading backdrop="Skills" align="left" backdropFontSize="clamp(5.25rem, 18vw, 19rem)" backdropClassName="left-2 sm:left-3 tracking-normal text-black/[0.045]">Skills</SectionHeading>
+          <div className="relative z-10 mt-9 sm:mt-11">{skills.map((skill, index) => { const active = activeSkill === index; return <div key={skill.title} className={`rounded-2xl transition-colors ${active ? "bg-neutral-800 text-white" : "border-b border-black/10"}`}><button type="button" aria-expanded={active} onClick={() => setActiveSkill(active ? -1 : index)} className="flex w-full items-center justify-between gap-4 px-2 py-5 text-left sm:px-6 sm:py-6"><span className="text-2xl font-semibold uppercase tracking-tight sm:text-3xl md:text-4xl">{skill.title}</span><span className={`flex size-9 shrink-0 items-center justify-center rounded-full ${active ? "bg-white text-black" : "text-black"}`}><ChevronDown className={`size-5 transition-transform ${active ? "rotate-180" : ""}`} /></span></button>{active && <div className="px-2 pb-7 sm:px-6 sm:pb-8"><p className="max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">{skill.description}</p></div>}</div>; })}</div>
         </section>
 
-        <section id="experience" className="relative rounded-b-[1.75rem] bg-neutral-900 px-5 py-16 text-white sm:px-8 sm:py-20 md:rounded-b-[2.25rem] md:px-10 md:py-28">
-          <SectionHeading backdrop="Experience" align="left" dark>Experience</SectionHeading>
-          <div className="mt-12 space-y-12 sm:mt-16">{experienceEducation.map((item) => <article key={`${item.period}-${item.title}`} className="border-t border-white/10 pt-8 sm:pt-10"><div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between"><div><h3 className="text-2xl font-semibold sm:text-3xl">{item.organization}</h3><p className="mt-1.5 text-sm text-white/50">{item.title}</p></div><span className="text-sm text-white/50">{item.period}</span></div><p className="mt-6 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">{item.description}</p><span className="mt-6 inline-flex rounded-full border border-white/15 px-3 py-1.5 text-xs text-white/70">{item.grade}</span></article>)}</div>
+        <section id="experience" className="relative overflow-x-clip rounded-b-[1.75rem] bg-neutral-900 px-5 py-16 text-white sm:px-8 sm:py-20 md:rounded-b-[2.25rem] md:px-10 md:py-28">
+          <SectionHeading backdrop="Experience" align="left" dark backdropFontSize="clamp(4rem, 13.5vw, 13rem)">Experience</SectionHeading>
+          <div className="relative z-10 mt-12 space-y-12 sm:mt-16">{experienceEducation.map((item) => <article key={`${item.period}-${item.title}`} className="border-t border-white/10 pt-8 sm:pt-10"><div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between"><div><h3 className="text-2xl font-semibold sm:text-3xl">{item.organization}</h3><p className="mt-1.5 text-sm text-white/50">{item.title}</p></div><span className="text-sm text-white/50">{item.period}</span></div><p className="mt-6 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">{item.description}</p><span className="mt-6 inline-flex rounded-full border border-white/15 px-3 py-1.5 text-xs text-white/70">{item.grade}</span></article>)}</div>
         </section>
       </div>
 
