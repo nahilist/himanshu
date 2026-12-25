@@ -1,5 +1,5 @@
 import { JsonLd } from "@/components/JsonLd";
-import { NavsoulHome } from "@/components/NavsoulHome";
+import { HimuHome } from "@/components/HimuHome";
 import { SITE, absoluteUrl } from "@/lib/site";
 
 export default function PortfolioPage() {
@@ -31,7 +31,7 @@ export default function PortfolioPage() {
           },
         ]}
       />
-      <NavsoulHome />
+      <HimuHome />
     </>
   );
 }
