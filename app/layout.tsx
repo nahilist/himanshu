@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/lib/site";
@@ -9,6 +9,13 @@ const inter = Inter({
   variable: "--font-inter",
   display: "swap",
 });
+
+const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+  colorScheme: "light",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.origin),
@@ -21,6 +28,9 @@ export const metadata: Metadata = {
   authors: [{ name: SITE.personName, url: SITE.github }],
   creator: SITE.personName,
   alternates: { canonical: "/" },
+  ...(googleSiteVerification
+    ? { verification: { google: googleSiteVerification } }
+    : {}),
   robots: {
     index: true,
     follow: true,
@@ -32,19 +42,19 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.png", type: "image/png", sizes: "512x512" },
-    ],
-    apple: "/apple-icon.png",
-  },
   openGraph: {
     title: `${SITE.personName} | ${SITE.role} | ${SITE.name}`,
     description: SITE.description,
     url: "/",
     siteName: SITE.name,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${SITE.personName}, ${SITE.role}` }],
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${SITE.personName}, ${SITE.role}`,
+      },
+    ],
     locale: "en_US",
     type: "website",
   },

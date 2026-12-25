@@ -1,8 +1,14 @@
 import { JsonLd } from "@/components/JsonLd";
 import { HimuHome } from "@/components/HimuHome";
+import { PORTFOLIO_DATA } from "@/data/portfolioData";
 import { SITE, absoluteUrl } from "@/lib/site";
 
 export default function PortfolioPage() {
+  const knowsAbout = Array.from(
+    new Set(PORTFOLIO_DATA.skills.flatMap((group) => group.skills)),
+  );
+  const homeUrl = absoluteUrl("/");
+
   return (
     <>
       <JsonLd
@@ -10,24 +16,36 @@ export default function PortfolioPage() {
           {
             "@context": "https://schema.org",
             "@type": "Person",
-            "@id": `${absoluteUrl("/")}#person`,
+            "@id": `${homeUrl}#person`,
             name: SITE.personName,
             alternateName: SITE.name,
-            url: absoluteUrl("/"),
+            url: homeUrl,
             image: absoluteUrl("/himanshu-profile.webp"),
             jobTitle: SITE.role,
             email: `mailto:${SITE.email}`,
-            sameAs: [SITE.github, SITE.linkedin, SITE.medium],
+            knowsAbout,
+            sameAs: [SITE.github, SITE.linkedin, SITE.medium, SITE.instagram],
           },
           {
             "@context": "https://schema.org",
             "@type": "WebSite",
-            "@id": `${absoluteUrl("/")}#website`,
-            url: absoluteUrl("/"),
+            "@id": `${homeUrl}#website`,
+            url: homeUrl,
             name: SITE.name,
             description: SITE.description,
             inLanguage: "en",
-            author: { "@id": `${absoluteUrl("/")}#person` },
+            author: { "@id": `${homeUrl}#person` },
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": `${homeUrl}#webpage`,
+            url: homeUrl,
+            name: `${SITE.personName} | ${SITE.role} | ${SITE.name}`,
+            description: SITE.description,
+            inLanguage: "en",
+            isPartOf: { "@id": `${homeUrl}#website` },
+            about: { "@id": `${homeUrl}#person` },
           },
         ]}
       />

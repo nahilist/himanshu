@@ -676,6 +676,7 @@ function __OriginkitBase_VenomButton(props: VenomButtonProps) {
         let raf = 0
         let prev = -1
         let t0 = -1
+        let stageVisible = true
         const draw = (now: number) => {
             const dt = prev < 0 ? 0 : Math.min(0.033, (now - prev) / 1000)
             const frameMs = prev < 0 ? 16 : now - prev
@@ -1042,17 +1043,36 @@ function __OriginkitBase_VenomButton(props: VenomButtonProps) {
             }
         }
         const frame = (now: number) => {
+            if (!stageVisible) {
+                raf = 0
+                return
+            }
             raf = requestAnimationFrame(frame)
             draw(now)
+        }
+        const wakeFrame = () => {
+            if (!raf && stageVisible) {
+                prev = -1
+                raf = requestAnimationFrame(frame)
+            }
         }
         const ro = new ResizeObserver(fit)
         ro.observe(stage)
         ro.observe(btn)
+        const io = new IntersectionObserver(
+            ([entry]) => {
+                stageVisible = entry?.isIntersecting ?? true
+                if (stageVisible) wakeFrame()
+            },
+            { rootMargin: "120px" },
+        )
+        io.observe(stage)
         fit()
         raf = requestAnimationFrame(frame)
         return () => {
             cancelAnimationFrame(raf)
             ro.disconnect()
+            io.disconnect()
             window.removeEventListener("pointermove", onMove)
             window.removeEventListener("pointerdown", onDown)
             document.removeEventListener("pointerleave", onLeave)
