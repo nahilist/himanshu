@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Instrument_Serif } from "next/font/google";
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
-import { ProfileShell } from "@/components/ProfileShell";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
 import { SITE, absoluteUrl, createPageMetadata } from "@/lib/site";
 
@@ -103,7 +103,16 @@ export default function AboutPage() {
   const pageUrl = absoluteUrl("/about");
 
   return (
-    <ProfileShell>
+    <div
+      className={`${instrumentSerif.variable} min-h-screen bg-[#f5f4f0] text-[#1c1c1a]`}
+    >
+      <a
+        href="#main-content"
+        className="sr-only z-[100] rounded bg-neutral-950 px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        Skip to main content
+      </a>
+
       <JsonLd
         data={[
           {
@@ -163,14 +172,25 @@ export default function AboutPage() {
         ]}
       />
 
-      <main
-        id="main-content"
-        className={`${instrumentSerif.variable} bg-[#f5f4f0] text-[#1c1c1a]`}
-      >
+      <header className="mx-auto flex w-full max-w-6xl items-center px-5 pt-6 sm:px-8 sm:pt-8">
+        <Link
+          href="/"
+          aria-label="Go back to home"
+          className="group inline-flex items-center gap-2 rounded-full border border-neutral-300/90 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-neutral-900 backdrop-blur-sm transition-colors hover:border-neutral-950 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
+        >
+          <ArrowLeft
+            className="size-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
+            aria-hidden="true"
+          />
+          Back
+        </Link>
+      </header>
+
+      <main id="main-content">
         {/* Editorial Hero Statement */}
         <section
           aria-labelledby="about-statement"
-          className="mx-auto flex min-h-[calc(100svh-5.25rem)] max-w-5xl flex-col items-center justify-center px-5 py-20 text-center sm:px-8 sm:py-28"
+          className="mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-5xl flex-col items-center justify-center px-5 py-16 text-center sm:px-8 sm:py-24"
         >
           <h1
             id="about-statement"
@@ -492,6 +512,10 @@ export default function AboutPage() {
           </div>
         </section>
       </main>
-    </ProfileShell>
+
+      <footer className="mx-auto max-w-6xl border-t border-neutral-300/80 px-5 py-8 text-center text-xs tracking-[0.06em] text-neutral-600 sm:px-8">
+        © {new Date().getFullYear()} {SITE.personName} · {SITE.name}
+      </footer>
+    </div>
   );
 }
