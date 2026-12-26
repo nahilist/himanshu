@@ -569,6 +569,7 @@ export function HimuHome() {
                   alt=""
                   fill
                   unoptimized
+                  loading="eager"
                   sizes="32px"
                   className="object-cover object-top"
                 />
