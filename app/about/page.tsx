@@ -94,7 +94,7 @@ const faqs = [
   {
     question: "How can I connect with Himanshu Kumar?",
     answerText:
-      "You can reach him directly via email, connect through his GitHub and LinkedIn profiles, or send a note through the Contact page.",
+      "You can reach him directly via email, connect through his GitHub and LinkedIn profiles, or jump to the contact section on the home page.",
   },
 ] as const;
 
@@ -432,12 +432,12 @@ export default function AboutPage() {
                 >
                   LinkedIn
                 </a>
-                , or send a message from the{" "}
+                , or use the{" "}
                 <Link
                   className="font-semibold text-neutral-950 underline decoration-neutral-400 underline-offset-4 hover:decoration-neutral-950"
-                  href="/contact"
+                  href="/#contact"
                 >
-                  contact page
+                  contact section
                 </Link>
                 .
               </dd>
@@ -462,7 +462,7 @@ export default function AboutPage() {
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <Link
-              href="/contact"
+              href="/#contact"
               className="rounded-full bg-neutral-950 px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
             >
               Get in touch

@@ -84,7 +84,7 @@ export default function ProjectsPage() {
             <Link className="underline underline-offset-4 hover:text-black" href="/about">
               About &amp; technical skills →
             </Link>
-            <Link className="underline underline-offset-4 hover:text-black" href="/contact">
+            <Link className="underline underline-offset-4 hover:text-black" href="/#contact">
               Contact Himanshu →
             </Link>
           </div>

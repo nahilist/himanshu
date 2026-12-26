@@ -5,7 +5,7 @@ const links = [
   ["Home", "/"],
   ["Projects", "/projects"],
   ["About", "/about"],
-  ["Contact", "/contact"],
+  ["Contact", "/#contact"],
 ] as const;
 
 export function ProfileHeader() {

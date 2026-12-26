@@ -615,9 +615,9 @@ export function HimuHome() {
             >
               Projects
             </Link>
-            <Link className="underline-offset-4 hover:text-black hover:underline" href="/contact">
+            <a className="underline-offset-4 hover:text-black hover:underline" href="#contact">
               Contact
-            </Link>
+            </a>
           </nav>
         </div>
       </footer>

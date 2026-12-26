@@ -18,7 +18,7 @@ export function ProfileFooter() {
           <Link className="underline-offset-4 hover:text-black hover:underline" href="/about">
             About
           </Link>
-          <Link className="underline-offset-4 hover:text-black hover:underline" href="/contact">
+          <Link className="underline-offset-4 hover:text-black hover:underline" href="/#contact">
             Contact
           </Link>
           <a
