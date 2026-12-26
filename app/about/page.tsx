@@ -99,7 +99,7 @@ const faqs = [
 ] as const;
 
 export default function AboutPage() {
-  const { about, skills } = PORTFOLIO_DATA;
+  const { about } = PORTFOLIO_DATA;
   const pageUrl = absoluteUrl("/about");
 
   return (
@@ -360,46 +360,6 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Technical Capabilities */}
-        <section
-          id="skills"
-          aria-labelledby="skills-heading"
-          className="mx-auto max-w-6xl border-t border-neutral-300/80 px-5 py-20 sm:px-8 sm:py-28"
-        >
-          <div className="max-w-2xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-neutral-500">
-              04 · Capabilities &amp; Toolkit
-            </p>
-            <h2
-              id="skills-heading"
-              className="mt-4 font-[family-name:var(--font-editorial-serif)] text-4xl font-normal leading-[1.05] tracking-[-0.025em] text-[#1c1c1a] sm:text-5xl"
-            >
-              The stack behind the <em className="italic">craft</em>
-            </h2>
-          </div>
-
-          <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-neutral-300/80 bg-neutral-300/80 md:grid-cols-2 lg:grid-cols-3">
-            {skills.map((group) => (
-              <article
-                key={group.title}
-                className="flex flex-col justify-between bg-[#f5f4f0] p-7 sm:p-8"
-              >
-                <div>
-                  <h3 className="font-[family-name:var(--font-editorial-serif)] text-3xl font-normal tracking-[-0.015em] text-[#1c1c1a]">
-                    {group.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-[1.75] text-neutral-700">
-                    {group.description}
-                  </p>
-                </div>
-                <p className="mt-6 font-mono text-[11px] uppercase leading-relaxed tracking-[0.1em] text-neutral-600">
-                  {group.skills.join(" · ")}
-                </p>
-              </article>
-            ))}
-          </div>
-        </section>
-
         {/* Quick Answers */}
         <section
           aria-labelledby="questions-heading"
@@ -407,7 +367,7 @@ export default function AboutPage() {
         >
           <div className="max-w-2xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-neutral-500">
-              05 · In Brief
+              04 · In Brief
             </p>
             <h2
               id="questions-heading"

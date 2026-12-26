@@ -472,10 +472,10 @@ export function HimuHome() {
             </div>
             <div className="relative z-10 mt-8">
               <Link
-                href="/about#skills"
+                href="/about"
                 className="text-sm font-semibold text-neutral-700 underline decoration-neutral-300 underline-offset-4 transition-colors hover:text-black"
               >
-                View all technical skills &amp; profile →
+                Read full profile →
               </Link>
             </div>
           </section>
