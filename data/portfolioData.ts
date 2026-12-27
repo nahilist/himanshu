@@ -75,23 +75,23 @@ export const PORTFOLIO_DATA = {
 
   projects: [
     {
-      id: "elementum-3d",
-      title: "Elementum 3D",
-      category: "Frontend",
-      badge: "118 Chemical Elements",
+      id: "learnnova-ai",
+      title: "Learnnova AI",
+      category: "AI/ML & GenAI",
+      badge: "AI Learning Tutor",
       problemStatement:
-        "Traditional 2D periodic tables make it difficult to visualize complex 3D atomic structures, electron orbital clouds, and chemical properties of the 118 elements.",
+        "Students spend hours sifting through dense PDFs, long YouTube lectures, and slide decks without an interactive way to query concepts or test comprehension in context.",
       whatIBuilt:
-        "An immersive WebGL 3D interactive periodic table exploring all 118 chemical elements, featuring real-time quantum orbital visualization, atomic lattices, and physical shaders.",
-      technologies: ["Next.js", "Three.js", "Tailwind CSS", "Framer Motion"],
+        "An AI tutor platform that turns PDFs, YouTube videos, slides, and recorded lectures into structured summaries, interactive context-aware chat, flashcards, and personalized quizzes.",
+      technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "LLM"],
       keyFeatures: [
-        "Interactive 3D atomic models & electron orbital clouds for 118 elements",
-        "Custom GLSL shader materials with physical light refraction and glow",
-        "Responsive canvas optimization maintaining 60 FPS across devices",
-        "Comprehensive elemental data explorer with elemental group filtering",
+        "Multi-format ingestion for PDFs, YouTube videos, slides, and recorded lectures",
+        "Interactive AI tutor chat with context-grounded answers and references",
+        "Automated lecture summaries, chapter breakdowns, and interactive transcripts",
+        "Personalized quizzes, flashcards, and exam preparation workflows",
       ],
-      githubUrl: "https://github.com/nahilist/elementum-3d",
-      liveUrl: "https://elementum-3d.vercel.app",
+      githubUrl: "https://github.com/nahilist",
+      liveUrl: "https://learnnova-taupe.vercel.app/",
     },
     {
       id: "atlas-invisible-systems",

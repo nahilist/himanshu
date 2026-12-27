@@ -10,15 +10,15 @@ type ProjectOverrides = {
 };
 
 const projectMeta: Record<string, ProjectOverrides> = {
-  "elementum-3d": {
+  "learnnova-ai": {
     image: {
-      src: "/projects/elementum_periodic.webp",
-      alt: "Elementum 3D interactive periodic table and atomic orbital interface",
-      caption: "The Elementum 3D periodic-table explorer.",
+      src: "/projects/learnnova_ai.webp",
+      alt: "Learnnova AI tutor interface on desktop and mobile showing AI-powered notes, interactive chats, and quizzes",
+      caption: "The Learnnova AI tutor platform across desktop and mobile.",
     },
     hasCaseStudy: true,
     liveStatus: "live",
-    verifiedLiveUrl: "https://elementum-3d.vercel.app",
+    verifiedLiveUrl: "https://learnnova-taupe.vercel.app/",
   },
   "atlas-invisible-systems": {
     image: {
@@ -76,7 +76,7 @@ const projectMeta: Record<string, ProjectOverrides> = {
   },
   geoverse: {
     image: {
-      src: "/projects/geoverse.webp",
+      src: "/projects/geoverse_v2.webp",
       alt: "Geoverse Trade Ventures industrial coal supply and multimodal logistics platform",
       caption: "The Geoverse industrial trade and logistics website.",
     },
