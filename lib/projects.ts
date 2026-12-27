@@ -43,16 +43,15 @@ const projectMeta: Record<string, ProjectOverrides> = {
     verifiedRepoUrl: "https://github.com/nahilist/handwritten-digit-svhn",
     liveNote: "Hosted on Streamlit Community Cloud; may require waking up after inactivity.",
   },
-  "ai-notes-summarizer": {
+  "western-philosophy": {
     image: {
-      src: "/projects/ai_notes.webp",
-      alt: "AI Notes Summarizer workspace showing document summaries, citations, and flashcards",
-      caption: "The AI-assisted notes and summarisation workspace.",
+      src: "/projects/western_philosophy.webp",
+      alt: "Western Philosophy archive interface on laptop and mobile featuring René Descartes, Night/Day toggle, and bilingual EN/Hindi controls",
+      caption: "The Western Philosophy interactive archive across desktop and mobile.",
     },
     hasCaseStudy: true,
-    liveStatus: "unavailable",
-    verifiedRepoUrl: "https://github.com/nahilist/ai-notes-summarizer",
-    liveNote: "Live deployment URL is currently offline; source repository is publicly available.",
+    liveStatus: "live",
+    verifiedLiveUrl: "https://western-philosophy.vercel.app/",
   },
   "smart-ewaste-repairability": {
     image: {
