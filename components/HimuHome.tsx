@@ -566,7 +566,7 @@ export function HimuHome() {
                   sizes="32px"
                   width={64}
                   height={64}
-                  alt=""
+                  alt={`${personal.name} avatar`}
                   loading="lazy"
                   pictureClassName="block size-full"
                   className="h-full w-full object-cover object-top"
