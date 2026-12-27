@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -16,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { GithubIcon, InstagramIcon, LinkedinIcon } from "@/components/Icons";
+import { ResponsivePicture } from "@/components/ResponsivePicture";
 import TechText from "@/components/TechText";
 import VenomButton from "@/components/VenomButton";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
@@ -234,15 +234,19 @@ export function HimuHome() {
               </div>
 
               <div className="relative mx-auto -mt-1 flex h-60 w-52 shrink-0 select-none items-end justify-center md:absolute md:bottom-0 md:left-1/2 md:z-10 md:mt-0 md:h-[62vh] md:w-[clamp(350px,32vw,448px)] md:-translate-x-1/2 md:translate-y-6">
-                <Image
-                  src="/himanshu-profile.webp"
+                <ResponsivePicture
+                  basePath="/himanshu-profile"
+                  widths={[256, 448, 896]}
+                  fallbackWidth={448}
+                  sizes="(min-width: 768px) 448px, 208px"
+                  width={448}
+                  height={504}
                   alt={`${personal.name} portrait`}
-                  fill
-                  unoptimized
                   loading="eager"
                   fetchPriority="high"
-                  sizes="(min-width: 768px) 448px, 208px"
-                  className="pointer-events-none object-contain object-bottom"
+                  decoding="async"
+                  pictureClassName="block h-full w-full"
+                  className="pointer-events-none h-full w-full object-contain object-bottom"
                 />
               </div>
 
@@ -311,6 +315,35 @@ export function HimuHome() {
                 {projects.map((project) => {
                   const detailHref = project.hasCaseStudy ? `/projects/${project.id}` : null;
                   const liveHref = project.verifiedLiveUrl;
+                  const cardContent = (
+                    <>
+                      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-neutral-100 ring-1 ring-black/5">
+                        <ResponsivePicture
+                          basePath={project.image.basePath}
+                          widths={[400, 640, 800]}
+                          fallbackWidth={800}
+                          sizes="(min-width: 768px) 45vw, 92vw"
+                          width={800}
+                          height={Math.round((project.image.height / project.image.width) * 800)}
+                          alt={project.image.alt}
+                          loading="lazy"
+                          pictureClassName="block h-full w-full"
+                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-neutral-900 backdrop-blur-sm">
+                          {project.category}
+                        </span>
+                        <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/10">
+                          <span className="flex size-14 scale-50 items-center justify-center rounded-full bg-white opacity-0 shadow-lg transition-all group-hover:scale-100 group-hover:opacity-100">
+                            <ArrowUpRight className="size-5" />
+                          </span>
+                        </span>
+                      </div>
+                      <h3 className="mt-4 text-lg font-semibold text-neutral-950 md:text-xl">
+                        {project.title}
+                      </h3>
+                    </>
+                  );
 
                   return (
                     <article key={project.id} className="group">
@@ -319,26 +352,7 @@ export function HimuHome() {
                           href={detailHref}
                           className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
                         >
-                          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-neutral-100 ring-1 ring-black/5">
-                            <Image
-                              src={project.image.src}
-                              alt={project.image.alt}
-                              fill
-                              sizes="(min-width: 768px) 45vw, 90vw"
-                              className="object-cover transition-transform duration-700 group-hover:scale-105"
-                            />
-                            <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-neutral-900 backdrop-blur-sm">
-                              {project.category}
-                            </span>
-                            <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/10">
-                              <span className="flex size-14 scale-50 items-center justify-center rounded-full bg-white opacity-0 shadow-lg transition-all group-hover:scale-100 group-hover:opacity-100">
-                                <ArrowUpRight className="size-5" />
-                              </span>
-                            </span>
-                          </div>
-                          <h3 className="mt-4 text-lg font-semibold text-neutral-950 md:text-xl">
-                            {project.title}
-                          </h3>
+                          {cardContent}
                         </Link>
                       ) : (
                         <a
@@ -347,26 +361,7 @@ export function HimuHome() {
                           rel="noopener noreferrer"
                           className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
                         >
-                          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-neutral-100 ring-1 ring-black/5">
-                            <Image
-                              src={project.image.src}
-                              alt={project.image.alt}
-                              fill
-                              sizes="(min-width: 768px) 45vw, 90vw"
-                              className="object-cover transition-transform duration-700 group-hover:scale-105"
-                            />
-                            <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-neutral-900 backdrop-blur-sm">
-                              {project.category}
-                            </span>
-                            <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/10">
-                              <span className="flex size-14 scale-50 items-center justify-center rounded-full bg-white opacity-0 shadow-lg transition-all group-hover:scale-100 group-hover:opacity-100">
-                                <ArrowUpRight className="size-5" />
-                              </span>
-                            </span>
-                          </div>
-                          <h3 className="mt-4 text-lg font-semibold text-neutral-950 md:text-xl">
-                            {project.title}
-                          </h3>
+                          {cardContent}
                         </a>
                       )}
 
@@ -564,14 +559,17 @@ export function HimuHome() {
               className="inline-flex h-11 items-center gap-2 rounded-full bg-neutral-950 py-1.5 pl-1.5 pr-3 text-xs font-semibold text-white shadow-[0_12px_24px_-12px_rgba(0,0,0,0.65)] sm:gap-2.5 sm:pr-4 sm:text-sm"
             >
               <span className="relative size-8 overflow-hidden rounded-full bg-neutral-800">
-                <Image
-                  src="/himanshu-profile.webp"
-                  alt=""
-                  fill
-                  unoptimized
-                  loading="eager"
+                <ResponsivePicture
+                  basePath="/himanshu-avatar"
+                  widths={[64, 128]}
+                  fallbackWidth={64}
                   sizes="32px"
-                  className="object-cover object-top"
+                  width={64}
+                  height={64}
+                  alt=""
+                  loading="lazy"
+                  pictureClassName="block size-full"
+                  className="h-full w-full object-cover object-top"
                 />
               </span>
               Himanshu

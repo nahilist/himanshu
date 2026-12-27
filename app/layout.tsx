@@ -17,10 +17,12 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
+const portfolioTitle = `${SITE.personName} — Software Engineer | ${SITE.name}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.origin),
   title: {
-    default: `${SITE.personName} | ${SITE.role} | ${SITE.name}`,
+    default: portfolioTitle,
     template: `%s | ${SITE.personName}`,
   },
   description: SITE.description,
@@ -43,7 +45,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: `${SITE.personName} | ${SITE.role} | ${SITE.name}`,
+    title: portfolioTitle,
     description: SITE.description,
     url: "/",
     siteName: SITE.name,
@@ -60,7 +62,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.personName} | ${SITE.role} | ${SITE.name}`,
+    title: portfolioTitle,
     description: SITE.description,
     images: ["/twitter-image"],
   },

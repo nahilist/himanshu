@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { ProfileShell } from "@/components/ProfileShell";
+import { ResponsivePicture } from "@/components/ResponsivePicture";
 import { projects } from "@/lib/projects";
 import { SITE, absoluteUrl, createPageMetadata } from "@/lib/site";
 
@@ -91,8 +91,25 @@ export default function ProjectsPage() {
         </header>
 
         <section aria-label="Portfolio projects" className="mt-14 grid gap-7 md:grid-cols-2">
-          {projects.map((project) => {
+          {projects.map((project, index) => {
             const detailHref = project.hasCaseStudy ? `/projects/${project.id}` : null;
+            const media = (
+              <div className="relative aspect-[4/3] overflow-hidden bg-neutral-200">
+                <ResponsivePicture
+                  basePath={project.image.basePath}
+                  widths={[400, 640, 800]}
+                  fallbackWidth={800}
+                  sizes="(min-width: 1152px) 530px, (min-width: 768px) 45vw, calc(100vw - 40px)"
+                  width={800}
+                  height={Math.round((project.image.height / project.image.width) * 800)}
+                  alt={project.image.alt}
+                  loading={index < 2 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : undefined}
+                  pictureClassName="block h-full w-full"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+              </div>
+            );
 
             return (
               <article
@@ -104,15 +121,7 @@ export default function ProjectsPage() {
                     href={detailHref}
                     className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden bg-neutral-200">
-                      <Image
-                        src={project.image.src}
-                        alt={project.image.alt}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                      />
-                    </div>
+                    {media}
                   </Link>
                 ) : (
                   <a
@@ -121,15 +130,7 @@ export default function ProjectsPage() {
                     rel="noopener noreferrer"
                     className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden bg-neutral-200">
-                      <Image
-                        src={project.image.src}
-                        alt={project.image.alt}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                      />
-                    </div>
+                    {media}
                   </a>
                 )}
 

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { ProfileShell } from "@/components/ProfileShell";
+import { ResponsivePicture } from "@/components/ResponsivePicture";
 import { caseStudyProjects, getCaseStudyProject } from "@/lib/projects";
 import { SITE, absoluteUrl, createPageMetadata } from "@/lib/site";
 
@@ -39,8 +39,8 @@ export async function generateMetadata({
     type: "article",
     image: {
       url: project.image.src,
-      width: 1448,
-      height: 1086,
+      width: project.image.width,
+      height: project.image.height,
       alt: project.image.alt,
     },
   });
@@ -195,13 +195,17 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </header>
 
           <figure className="mt-14 overflow-hidden rounded-[2rem] border border-neutral-200 bg-white p-2 shadow-sm">
-            <Image
-              src={project.image.src}
+            <ResponsivePicture
+              basePath={project.image.basePath}
+              widths={[400, 640, 800, 1200]}
+              fallbackWidth={1200}
+              sizes="(min-width: 1152px) 1072px, calc(100vw - 56px)"
+              width={project.image.width}
+              height={project.image.height}
               alt={project.image.alt}
-              width={1448}
-              height={1086}
-              priority
-              sizes="(max-width: 1024px) 100vw, 1152px"
+              loading="eager"
+              fetchPriority="high"
+              pictureClassName="block w-full"
               className="h-auto w-full rounded-[1.55rem]"
             />
             <figcaption className="px-4 py-3 text-sm text-neutral-600">
