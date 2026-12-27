@@ -76,7 +76,7 @@ const projectMeta: Record<string, ProjectOverrides> = {
   },
   geoverse: {
     image: {
-      src: "/projects/geoverse_v2.webp",
+      src: "/projects/geoverse_v3.webp",
       alt: "Geoverse Trade Ventures industrial coal supply and multimodal logistics platform",
       caption: "The Geoverse industrial trade and logistics website.",
     },
