@@ -297,16 +297,10 @@ export function HimuHome() {
           >
             <SectionHeading backdrop="Portfolio">Selected Work</SectionHeading>
             <div className="mt-14 md:mt-16">
-              <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-black/10 pb-2">
+              <div className="flex border-b border-black/10 pb-2">
                 <div className="-mb-[9px] inline-flex border-b-2 border-neutral-900 pb-2 text-sm font-medium">
                   Real Product
                 </div>
-                <Link
-                  href="/projects"
-                  className="text-sm font-semibold text-neutral-700 underline decoration-neutral-300 underline-offset-4 transition-colors hover:text-black"
-                >
-                  View full project archive →
-                </Link>
               </div>
               <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-12 md:mt-12 md:grid-cols-2 md:gap-y-16">
                 {projects.map((project) => {
@@ -450,14 +444,6 @@ export function HimuHome() {
                 );
               })}
             </div>
-            <div className="relative z-10 mt-8">
-              <Link
-                href="/about"
-                className="text-sm font-semibold text-neutral-700 underline decoration-neutral-300 underline-offset-4 transition-colors hover:text-black"
-              >
-                Read full profile →
-              </Link>
-            </div>
           </section>
 
           <section
@@ -495,14 +481,6 @@ export function HimuHome() {
                   </span>
                 </article>
               ))}
-            </div>
-            <div className="relative z-10 mt-12 border-t border-white/10 pt-8">
-              <Link
-                href="/about"
-                className="text-sm font-semibold text-white/85 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white"
-              >
-                Read full background &amp; quick answers →
-              </Link>
             </div>
           </section>
         </div>
@@ -585,23 +563,6 @@ export function HimuHome() {
               <ArrowBubble />
             </a>
           </div>
-          <nav
-            aria-label="Footer site pages"
-            className="mt-10 flex flex-wrap items-center justify-center gap-6 text-sm font-medium text-neutral-700"
-          >
-            <Link className="underline-offset-4 hover:text-black hover:underline" href="/about">
-              About
-            </Link>
-            <Link
-              className="underline-offset-4 hover:text-black hover:underline"
-              href="/projects"
-            >
-              Projects
-            </Link>
-            <a className="underline-offset-4 hover:text-black hover:underline" href="#contact">
-              Contact
-            </a>
-          </nav>
         </div>
       </footer>
 
