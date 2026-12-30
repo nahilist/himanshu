@@ -251,10 +251,7 @@ export function HimuHome() {
               </div>
 
               <div className="mt-2 text-center md:absolute md:bottom-[74px] md:left-0 md:z-20 md:mt-0 md:text-left">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-600">
-                  {SITE.personName} · {SITE.name}
-                </p>
-                <h1 className="mt-1 text-2xl font-semibold tracking-tight md:text-3xl">
+                <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
                   Software Engineer
                 </h1>
                 <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-neutral-600 md:mx-0">
