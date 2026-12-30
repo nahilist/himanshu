@@ -19,8 +19,8 @@ type ProjectOverrides = {
 const projectMeta: Record<string, ProjectOverrides> = {
   "learnnova-ai": {
     image: {
-      basePath: "/projects/learnnova_ai",
-      src: "/projects/learnnova_ai-1200w.webp",
+      basePath: "/projects/learnnova-ai",
+      src: "/projects/learnnova-ai-1200w.webp",
       width: 1200,
       height: 900,
       alt: "Learnnova AI tutor interface on desktop and mobile showing AI-powered notes, interactive chats, and quizzes",
@@ -32,8 +32,8 @@ const projectMeta: Record<string, ProjectOverrides> = {
   },
   "atlas-invisible-systems": {
     image: {
-      basePath: "/projects/atlas_systems",
-      src: "/projects/atlas_systems-1200w.webp",
+      basePath: "/projects/atlas-invisible-systems",
+      src: "/projects/atlas-invisible-systems-1200w.webp",
       width: 1200,
       height: 900,
       alt: "ATLAS systems topology and live telemetry monitoring dashboard",
@@ -46,8 +46,8 @@ const projectMeta: Record<string, ProjectOverrides> = {
   },
   "digit-classifier": {
     image: {
-      basePath: "/projects/digit_classifier",
-      src: "/projects/digit_classifier-1200w.webp",
+      basePath: "/projects/digit-classifier",
+      src: "/projects/digit-classifier-1200w.webp",
       width: 1200,
       height: 900,
       alt: "Handwritten Digit Classifier canvas, SVHN prediction confidence, and CNN feature maps",
@@ -61,8 +61,8 @@ const projectMeta: Record<string, ProjectOverrides> = {
   },
   "western-philosophy": {
     image: {
-      basePath: "/projects/western_philosophy",
-      src: "/projects/western_philosophy-1200w.webp",
+      basePath: "/projects/western-philosophy",
+      src: "/projects/western-philosophy-1200w.webp",
       width: 1200,
       height: 888,
       alt: "Western Philosophy archive interface on laptop and mobile featuring René Descartes, Night/Day toggle, and bilingual EN/Hindi controls",
@@ -74,8 +74,8 @@ const projectMeta: Record<string, ProjectOverrides> = {
   },
   "smart-ewaste-repairability": {
     image: {
-      basePath: "/projects/smart_ewaste",
-      src: "/projects/smart_ewaste-1200w.webp",
+      basePath: "/projects/smart-ewaste-repairability",
+      src: "/projects/smart-ewaste-repairability-1200w.webp",
       width: 1200,
       height: 900,
       alt: "Smart E-Waste Repairability assessment dashboard showing repair score and disassembly guide",
@@ -87,8 +87,8 @@ const projectMeta: Record<string, ProjectOverrides> = {
   },
   "target-groww": {
     image: {
-      basePath: "/projects/target_groww_v2",
-      src: "/projects/target_groww_v2-1200w.webp",
+      basePath: "/projects/target-groww",
+      src: "/projects/target-groww-1200w.webp",
       width: 1200,
       height: 900,
       alt: "Target Groww Construction mobile website showcase featuring the headline Building India's Future, One Landmark at a Time",
@@ -100,8 +100,8 @@ const projectMeta: Record<string, ProjectOverrides> = {
   },
   geoverse: {
     image: {
-      basePath: "/projects/geoverse_v3",
-      src: "/projects/geoverse_v3-1200w.webp",
+      basePath: "/projects/geoverse",
+      src: "/projects/geoverse-1200w.webp",
       width: 1200,
       height: 900,
       alt: "Geoverse Trade Ventures industrial coal supply and multimodal logistics platform",

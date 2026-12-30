@@ -30,6 +30,10 @@ export const metadata: Metadata = {
   authors: [{ name: SITE.personName, url: SITE.github }],
   creator: SITE.personName,
   alternates: { canonical: "/" },
+  icons: {
+    icon: [{ url: "/hk-icon.png", sizes: "512x512", type: "image/png" }],
+    apple: [{ url: "/hk-apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   ...(googleSiteVerification
     ? { verification: { google: googleSiteVerification } }
     : {}),
