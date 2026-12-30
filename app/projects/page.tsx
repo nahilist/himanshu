@@ -93,6 +93,7 @@ export default function ProjectsPage() {
         <section aria-label="Portfolio projects" className="mt-14 grid gap-7 md:grid-cols-2">
           {projects.map((project, index) => {
             const detailHref = project.hasCaseStudy ? `/projects/${project.id}` : null;
+            const liveHref = project.verifiedLiveUrl;
             const media = (
               <div className="relative aspect-[4/3] overflow-hidden bg-neutral-200">
                 <ResponsivePicture
@@ -116,22 +117,22 @@ export default function ProjectsPage() {
                 key={project.id}
                 className="group flex flex-col overflow-hidden rounded-[2rem] border border-neutral-200 bg-white shadow-sm"
               >
-                {detailHref ? (
-                  <Link
-                    href={detailHref}
-                    className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
-                  >
-                    {media}
-                  </Link>
-                ) : (
+                {liveHref || !detailHref ? (
                   <a
-                    href={project.verifiedLiveUrl ?? project.liveUrl}
+                    href={liveHref ?? project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
                   >
                     {media}
                   </a>
+                ) : (
+                  <Link
+                    href={detailHref}
+                    className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
+                  >
+                    {media}
+                  </Link>
                 )}
 
                 <div className="flex flex-1 flex-col p-7">
@@ -141,22 +142,22 @@ export default function ProjectsPage() {
                   </p>
 
                   <h2 className="mt-3 text-2xl font-bold tracking-tight text-neutral-950">
-                    {detailHref ? (
-                      <Link
-                        href={detailHref}
-                        className="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
-                      >
-                        {project.title}
-                      </Link>
-                    ) : (
+                    {liveHref || !detailHref ? (
                       <a
-                        href={project.verifiedLiveUrl ?? project.liveUrl}
+                        href={liveHref ?? project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
                       >
                         {project.title}
                       </a>
+                    ) : (
+                      <Link
+                        href={detailHref}
+                        className="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
+                      >
+                        {project.title}
+                      </Link>
                     )}
                   </h2>
 

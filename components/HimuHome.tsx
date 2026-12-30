@@ -347,14 +347,7 @@ export function HimuHome() {
 
                   return (
                     <article key={project.id} className="group">
-                      {detailHref ? (
-                        <Link
-                          href={detailHref}
-                          className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
-                        >
-                          {cardContent}
-                        </Link>
-                      ) : (
+                      {liveHref || !detailHref ? (
                         <a
                           href={liveHref ?? project.liveUrl}
                           target="_blank"
@@ -363,43 +356,38 @@ export function HimuHome() {
                         >
                           {cardContent}
                         </a>
+                      ) : (
+                        <Link
+                          href={detailHref}
+                          className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
+                        >
+                          {cardContent}
+                        </Link>
                       )}
 
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        <span className="rounded-full border border-black/10 px-3 py-1 text-xs text-neutral-700">
-                          {project.hasCaseStudy ? project.badge : "Live Web Showcase"}
-                        </span>
-                        {detailHref && (
-                          <Link
-                            href={detailHref}
-                            className="rounded-full border border-black/10 px-3 py-1 text-xs font-medium text-neutral-700 transition-colors hover:border-black hover:text-black"
-                          >
-                            Case study →
-                          </Link>
-                        )}
-                        {liveHref && (
-                          <a
-                            href={liveHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`Open live project: ${project.title}`}
-                            className="rounded-full border border-black/10 px-3 py-1 text-xs font-medium text-neutral-700 transition-colors hover:border-black hover:text-black"
-                          >
-                            Open live project <span aria-hidden="true">↗</span>
-                          </a>
-                        )}
-                        {!liveHref && project.verifiedRepoUrl && (
-                          <a
-                            href={project.verifiedRepoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`GitHub repo for ${project.title}`}
-                            className="rounded-full border border-black/10 px-3 py-1 text-xs font-medium text-neutral-700 transition-colors hover:border-black hover:text-black"
-                          >
-                            GitHub repo <span aria-hidden="true">↗</span>
-                          </a>
-                        )}
-                      </div>
+                      {(detailHref || (!liveHref && project.verifiedRepoUrl)) && (
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {detailHref && (
+                            <Link
+                              href={detailHref}
+                              className="rounded-full border border-black/10 px-3 py-1 text-xs font-medium text-neutral-700 transition-colors hover:border-black hover:text-black"
+                            >
+                              Case study →
+                            </Link>
+                          )}
+                          {!liveHref && project.verifiedRepoUrl && (
+                            <a
+                              href={project.verifiedRepoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`GitHub repo for ${project.title}`}
+                              className="rounded-full border border-black/10 px-3 py-1 text-xs font-medium text-neutral-700 transition-colors hover:border-black hover:text-black"
+                            >
+                              GitHub repo <span aria-hidden="true">↗</span>
+                            </a>
+                          )}
+                        </div>
+                      )}
                     </article>
                   );
                 })}
