@@ -22,6 +22,7 @@ import { PORTFOLIO_DATA } from "@/data/portfolioData";
 import { projects } from "@/lib/projects";
 import { SITE } from "@/lib/site";
 
+// shortcut: Work [07] and Skills [06] counts are hardcoded; update manually when projects or skills change.
 const navItems = [
   { label: "Work", count: "07", href: "#work", isRoute: false },
   { label: "Skills", count: "06", href: "#skills", isRoute: false },
@@ -39,6 +40,7 @@ const socialLinks = [
   { label: "GitHub", href: PORTFOLIO_DATA.personal.github, icon: GithubIcon },
 ];
 
+// Each 'section' must match a DOM element id so the IntersectionObserver can highlight the active dock item.
 const mobileDockItems = [
   { label: "Home", href: "#home", section: "home", icon: Home },
   { label: "Work", href: "#work", section: "work", icon: BriefcaseBusiness },
@@ -101,6 +103,7 @@ export function HimuHome() {
   useEffect(() => {
     if (!isMenuOpen) return;
 
+    // Lock body scroll while drawer is open and restore previous overflow on close/unmount.
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeMenuButtonRef.current?.focus();
@@ -117,6 +120,7 @@ export function HimuHome() {
   }, [isMenuOpen]);
 
   useEffect(() => {
+    // Drop missing DOM ids safely; if active dock highlighting breaks, verify section id attributes match mobileDockItems.
     const sections = mobileDockItems
       .map((item) => document.getElementById(item.section))
       .filter((section): section is HTMLElement => section !== null);
@@ -137,6 +141,7 @@ export function HimuHome() {
   }, []);
 
   useEffect(() => {
+    // Show floating nav once past hero header; rAF avoids running state updates on every raw scroll event.
     let frame = 0;
     const updateDesktopNav = () => {
       const scrollTop = Math.max(window.scrollY, document.documentElement.scrollTop);
@@ -304,6 +309,7 @@ export function HimuHome() {
               </div>
               <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-12 md:mt-12 md:grid-cols-2 md:gap-y-16">
                 {projects.map((project) => {
+                  // Open verifiedLiveUrl directly when present; fall back to case study page when no live deployment exists.
                   const detailHref = project.hasCaseStudy ? `/projects/${project.id}` : null;
                   const liveHref = project.verifiedLiveUrl;
                   const cardContent = (
@@ -566,6 +572,7 @@ export function HimuHome() {
         </div>
       </footer>
 
+      {/* Keep hidden floating nav links out of tab order (tabIndex=-1) until visible so focus is never trapped. */}
       <nav
         aria-label="Sticky primary navigation"
         aria-hidden={!isDesktopNavFloating}

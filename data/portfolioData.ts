@@ -17,6 +17,7 @@ export interface SkillCategory {
   description: string;
 }
 
+// Central content source; adding a project also requires matching metadata in lib/projects.ts and assets in public/projects/.
 export const PORTFOLIO_DATA = {
   personal: {
     name: "Himanshu Kumar",

@@ -58,6 +58,7 @@ export default function AboutPage() {
         ]}
       />
 
+      {/* Header height (4rem / 4.5rem) must stay synced with the hero's calc(100svh - ...) so the page fits one screen. */}
       <header className="mx-auto flex h-16 w-full max-w-6xl items-end px-5 pb-1 sm:h-[4.5rem] sm:px-8">
         <Link
           href="/"

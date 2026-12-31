@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+// Single source of truth for canonical origin, SEO metadata, social URLs, and mailto links across all routes.
 export const SITE = {
   name: "Nahilist",
   personName: "Himanshu Kumar",

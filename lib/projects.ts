@@ -16,6 +16,7 @@ type ProjectOverrides = {
   liveNote?: string;
 };
 
+// Every id in PORTFOLIO_DATA.projects must have an entry here or ResponsivePicture basePath breaks at runtime.
 const projectMeta: Record<string, ProjectOverrides> = {
   "learnnova-ai": {
     image: {
@@ -120,6 +121,7 @@ export const projects: PortfolioProject[] = PORTFOLIO_DATA.projects.map((project
   ...projectMeta[project.id],
 }));
 
+// Only projects with hasCaseStudy: true generate static /projects/[slug] routes; others 404.
 export const caseStudyProjects: PortfolioProject[] = projects.filter(
   (project) => project.hasCaseStudy,
 );

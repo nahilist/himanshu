@@ -7,6 +7,7 @@ import { ResponsivePicture } from "@/components/ResponsivePicture";
 import { caseStudyProjects, getCaseStudyProject } from "@/lib/projects";
 import { SITE, absoluteUrl, createPageMetadata } from "@/lib/site";
 
+// Unknown slugs 404 because only caseStudyProjects (hasCaseStudy: true) are pre-rendered via generateStaticParams.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
