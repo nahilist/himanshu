@@ -5,7 +5,6 @@ import { absoluteUrl } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   const coreRoutes = [
     { path: "/", priority: 1.0, changeFrequency: "monthly" as const },
-    { path: "/projects", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "/about", priority: 0.8, changeFrequency: "monthly" as const },
   ];
 

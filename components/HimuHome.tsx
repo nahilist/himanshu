@@ -27,7 +27,7 @@ const navItems = [
   { label: "Skills", count: "06", href: "#skills", isRoute: false },
   { label: "Experience", count: "2y+", href: "#experience", isRoute: false },
   { label: "About", count: "", href: "/about", isRoute: true },
-  { label: "Projects", count: "", href: "/projects", isRoute: true },
+  { label: "Projects", count: "", href: "#work", isRoute: false },
   { label: "Contact", count: "", href: "#contact", isRoute: false },
 ];
 
@@ -614,7 +614,7 @@ export function HimuHome() {
             className="flex h-full w-[83vw] max-w-[360px] flex-col border-l border-white/15 bg-[#090909] px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] text-white shadow-[-24px_0_70px_rgba(0,0,0,0.28)]"
           >
             <div className="flex items-center justify-between">
-              <span className="text-xl font-bold tracking-tight">Himanshu</span>
+              <span className="text-xl font-bold tracking-tight">HIM</span>
               <button
                 ref={closeMenuButtonRef}
                 type="button"

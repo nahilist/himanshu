@@ -107,7 +107,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 "@type": "ListItem",
                 position: 2,
                 name: "Projects",
-                item: absoluteUrl("/projects"),
+                item: absoluteUrl("/#work"),
               },
               {
                 "@type": "ListItem",
@@ -139,7 +139,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             <span aria-hidden="true">/</span>{" "}
             <Link
               className="underline underline-offset-4 hover:text-black"
-              href="/projects"
+              href="/#work"
             >
               Projects
             </Link>{" "}
@@ -335,7 +335,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 </Link>
               ) : (
                 <Link
-                  href="/projects"
+                  href="/#work"
                   className="text-sm font-bold underline underline-offset-4 hover:text-black"
                 >
                   ← Back to all projects
@@ -345,7 +345,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
             <div className="flex flex-wrap items-center gap-4">
               <Link
-                href="/projects"
+                href="/#work"
                 className="text-sm font-semibold text-neutral-700 underline underline-offset-4 hover:text-black"
               >
                 All projects

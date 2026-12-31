@@ -3,7 +3,7 @@ import { SITE } from "@/lib/site";
 
 const links = [
   ["Home", "/"],
-  ["Projects", "/projects"],
+  ["Projects", "/#work"],
   ["About", "/about"],
   ["Contact", "/#contact"],
 ] as const;
