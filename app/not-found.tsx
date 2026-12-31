@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="navsoul-page flex min-h-svh w-full p-3 font-sans text-neutral-950 sm:p-5 md:p-6">
+    <div className="himu-page flex min-h-svh w-full p-3 font-sans text-neutral-950 sm:p-5 md:p-6">
       <main
         id="main-content"
         className="relative flex flex-1 flex-col items-center justify-center overflow-hidden rounded-[1.75rem] bg-white px-6 py-16 text-center shadow-[0_30px_80px_-30px_rgba(0,0,0,0.25)] md:rounded-[2.25rem]"

@@ -163,7 +163,7 @@ export function HimuHome() {
   }, []);
 
   return (
-    <div className="navsoul-page min-h-screen w-full p-3 sm:p-5 md:p-6">
+    <div className="himu-page min-h-screen w-full p-3 sm:p-5 md:p-6">
       <a
         href="#main-content"
         className="sr-only z-[100] rounded-full bg-neutral-950 px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
