@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
-import { ProfileShell } from "@/components/ProfileShell";
 import { ResponsivePicture } from "@/components/ResponsivePicture";
 import { caseStudyProjects, getCaseStudyProject } from "@/lib/projects";
 import { SITE, absoluteUrl, createPageMetadata } from "@/lib/site";
@@ -90,8 +90,35 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         ...(project.verifiedLiveUrl ? { sameAs: project.verifiedLiveUrl } : {}),
       };
 
+  const previewImage = (
+    <ResponsivePicture
+      basePath={project.image.basePath}
+      widths={[400, 640, 800, 1200]}
+      fallbackWidth={1200}
+      sizes="(min-width: 768px) 672px, calc(100vw - 48px)"
+      width={project.image.width}
+      height={project.image.height}
+      alt={project.image.alt}
+      loading="eager"
+      fetchPriority="high"
+      pictureClassName="block w-full"
+      className={
+        project.verifiedLiveUrl
+          ? "h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+          : "h-auto w-full object-cover"
+      }
+    />
+  );
+
   return (
-    <ProfileShell>
+    <div className="himu-page min-h-svh w-full p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] font-sans text-neutral-950 sm:p-5 md:p-6">
+      <a
+        href="#main-content"
+        className="sr-only z-[100] rounded-full bg-neutral-950 px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        Skip to main content
+      </a>
+
       <JsonLd
         data={[
           {
@@ -131,243 +158,174 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           projectEntity,
         ]}
       />
-      <main id="main-content">
-        <article className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-          <nav aria-label="Breadcrumb" className="text-sm text-neutral-600">
-            <Link className="underline underline-offset-4 hover:text-black" href="/">
-              Home
-            </Link>{" "}
-            <span aria-hidden="true">/</span>{" "}
+
+      <div className="overflow-hidden rounded-[1.75rem] bg-white px-4 py-5 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.25)] sm:px-8 sm:py-8 md:rounded-[2.25rem] md:px-10 md:py-10">
+        <div className="mx-auto max-w-5xl">
+          <header className="flex items-center justify-between gap-4">
             <Link
-              className="underline underline-offset-4 hover:text-black"
               href="/#work"
+              aria-label="Back to selected work"
+              className="group inline-flex min-h-[40px] items-center gap-2 rounded-full border border-black/15 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-neutral-900 transition-colors hover:border-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
             >
-              Projects
-            </Link>{" "}
-            <span aria-hidden="true">/</span>{" "}
-            <span aria-current="page" className="font-medium text-neutral-900">
-              {project.title}
+              <ArrowLeft
+                className="size-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
+                aria-hidden="true"
+              />
+              Back
+            </Link>
+
+            <span className="text-xs font-medium text-neutral-500">
+              {String(currentIndex + 1).padStart(2, "0")} /{" "}
+              {String(caseStudyProjects.length).padStart(2, "0")}
             </span>
-          </nav>
-
-          <header className="mt-10 max-w-4xl">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-neutral-600">
-              {project.category} · {project.badge}
-            </p>
-            <h1 className="mt-5 text-4xl font-black tracking-[-0.045em] sm:text-6xl">
-              {project.title}
-            </h1>
-            <p className="mt-7 text-xl leading-relaxed text-neutral-700">
-              {project.whatIBuilt}
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              {project.verifiedLiveUrl && (
-                <a
-                  href={project.verifiedLiveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full bg-neutral-950 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
-                >
-                  Open live demo <span aria-hidden="true">↗</span>
-                </a>
-              )}
-              {project.verifiedRepoUrl && (
-                <a
-                  href={project.verifiedRepoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full border border-neutral-300 bg-white px-6 py-3 text-sm font-bold text-neutral-900 transition-colors hover:border-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
-                >
-                  View source repository <span aria-hidden="true">↗</span>
-                </a>
-              )}
-              <Link
-                href="/#contact"
-                className="rounded-full border border-neutral-300 bg-white px-6 py-3 text-sm font-bold text-neutral-900 transition-colors hover:border-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
-              >
-                Discuss this project
-              </Link>
-            </div>
-
-            {project.liveNote && (
-              <p className="mt-4 text-sm text-neutral-600">{project.liveNote}</p>
-            )}
           </header>
 
-          <figure className="mt-14 overflow-hidden rounded-[2rem] border border-neutral-200 bg-white p-2 shadow-sm">
-            <ResponsivePicture
-              basePath={project.image.basePath}
-              widths={[400, 640, 800, 1200]}
-              fallbackWidth={1200}
-              sizes="(min-width: 1152px) 1072px, calc(100vw - 56px)"
-              width={project.image.width}
-              height={project.image.height}
-              alt={project.image.alt}
-              loading="eager"
-              fetchPriority="high"
-              pictureClassName="block w-full"
-              className="h-auto w-full rounded-[1.55rem]"
-            />
-            <figcaption className="px-4 py-3 text-sm text-neutral-600">
-              {project.image.caption}
-            </figcaption>
-          </figure>
+          <main id="main-content">
+            <article>
+              <div className="mt-7 sm:mt-10">
+                <h1 className="text-3xl font-semibold tracking-tight text-neutral-950 sm:text-5xl">
+                  {project.title}
+                </h1>
 
-          <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_2fr]">
-            <aside className="space-y-8">
-              <div>
-                <h2 className="text-2xl font-bold text-neutral-950">
-                  Technologies used
-                </h2>
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {project.technologies.map((technology) => (
-                    <li
-                      key={technology}
-                      className="rounded-full border border-neutral-300 bg-white px-3.5 py-1.5 text-sm font-medium text-neutral-800"
+                {project.verifiedRepoUrl && (
+                  <div className="mt-5 sm:mt-6">
+                    <a
+                      href={project.verifiedRepoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full border border-black/15 bg-white px-5 py-2.5 text-sm font-semibold text-neutral-900 transition-colors hover:border-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950 sm:w-auto"
                     >
-                      {technology}
-                    </li>
-                  ))}
-                </ul>
+                      GitHub
+                      <ArrowUpRight className="size-4" aria-hidden="true" />
+                    </a>
+                  </div>
+                )}
+
+                {project.liveNote && (
+                  <p className="mt-3 text-xs leading-relaxed text-neutral-500 sm:text-sm">
+                    {project.liveNote}
+                  </p>
+                )}
               </div>
 
-              <div className="rounded-3xl border border-neutral-200 bg-white p-6">
-                <h2 className="text-lg font-bold text-neutral-950">
-                  Project summary
-                </h2>
-                <dl className="mt-4 space-y-3 text-sm">
-                  <div>
-                    <dt className="font-mono text-xs uppercase tracking-wider text-neutral-600">
-                      Author
-                    </dt>
-                    <dd className="mt-0.5 font-medium text-neutral-900">
-                      <Link className="underline underline-offset-4" href="/about">
-                        {SITE.personName} ({SITE.name})
-                      </Link>
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-mono text-xs uppercase tracking-wider text-neutral-600">
-                      Category
-                    </dt>
-                    <dd className="mt-0.5 font-medium text-neutral-900">
-                      {project.category}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-mono text-xs uppercase tracking-wider text-neutral-600">
-                      Focus area
-                    </dt>
-                    <dd className="mt-0.5 font-medium text-neutral-900">
-                      {project.badge}
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-            </aside>
+              <figure className="mt-7 max-w-2xl overflow-hidden rounded-2xl bg-neutral-100 ring-1 ring-black/5 sm:mt-8">
+                {project.verifiedLiveUrl ? (
+                  <a
+                    href={project.verifiedLiveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open live demo for ${project.title}`}
+                    className="group relative block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
+                  >
+                    {previewImage}
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/10"
+                    >
+                      <span className="flex size-12 scale-100 items-center justify-center rounded-full bg-white/95 text-neutral-900 opacity-95 shadow-lg transition-all group-focus-visible:scale-100 group-focus-visible:opacity-100 md:size-14 md:scale-50 md:opacity-0 md:group-hover:scale-100 md:group-hover:opacity-100">
+                        <ArrowUpRight className="size-5" />
+                      </span>
+                    </span>
+                  </a>
+                ) : (
+                  previewImage
+                )}
+              </figure>
 
-            <div className="space-y-12">
-              <section aria-labelledby="problem">
+            <div className="mt-8 grid gap-8 sm:mt-12 md:grid-cols-[1.6fr_1fr] md:gap-12">
+              <section aria-labelledby="implementation-heading">
                 <h2
-                  id="problem"
-                  className="text-3xl font-black tracking-tight text-neutral-950"
+                  id="implementation-heading"
+                  className="text-lg font-semibold tracking-tight text-neutral-950 sm:text-xl"
                 >
-                  Purpose and problem solved
+                  Implementation
                 </h2>
-                <p className="mt-4 text-lg leading-relaxed text-neutral-700">
-                  {project.problemStatement}
-                </p>
-              </section>
-
-              <section aria-labelledby="contribution">
-                <h2
-                  id="contribution"
-                  className="text-3xl font-black tracking-tight text-neutral-950"
-                >
-                  Implementation and contribution
-                </h2>
-                <p className="mt-4 text-lg leading-relaxed text-neutral-700">
+                <p className="mt-3 text-sm leading-relaxed text-neutral-700 sm:text-base">
                   {project.whatIBuilt}
                 </p>
-                <p className="mt-4 text-base leading-relaxed text-neutral-600">
-                  Built and documented as part of {SITE.personName}&apos;s {SITE.name}{" "}
-                  portfolio using {project.technologies.join(", ")}.
-                </p>
-              </section>
-
-              <section aria-labelledby="features">
-                <h2
-                  id="features"
-                  className="text-3xl font-black tracking-tight text-neutral-950"
-                >
-                  Key features
-                </h2>
-                <ul className="mt-5 space-y-3 text-lg text-neutral-700">
+                <ul className="mt-4 space-y-2 text-sm leading-relaxed text-neutral-700 sm:mt-5 sm:space-y-2.5 sm:text-base">
                   {project.keyFeatures.map((feature) => (
-                    <li className="flex gap-3" key={feature}>
-                      <span aria-hidden="true" className="font-bold text-neutral-900">
-                        —
-                      </span>
+                    <li className="flex gap-2.5" key={feature}>
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 size-1.5 shrink-0 rounded-full bg-neutral-900"
+                      />
                       <span>{feature}</span>
                     </li>
                   ))}
                 </ul>
               </section>
+
+              <aside className="space-y-6">
+                <section aria-labelledby="problem-heading">
+                  <h2
+                    id="problem-heading"
+                    className="text-lg font-semibold tracking-tight text-neutral-950 sm:text-xl"
+                  >
+                    Problem
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-neutral-700 sm:text-base">
+                    {project.problemStatement}
+                  </p>
+                </section>
+
+                <section aria-labelledby="stack-heading">
+                  <h2
+                    id="stack-heading"
+                    className="text-lg font-semibold tracking-tight text-neutral-950 sm:text-xl"
+                  >
+                    Tech Stack
+                  </h2>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {project.technologies.map((technology) => (
+                      <li
+                        key={technology}
+                        className="rounded-full border border-black/10 bg-neutral-50 px-3 py-1 text-xs font-medium text-neutral-800 sm:text-sm"
+                      >
+                        {technology}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </aside>
             </div>
-          </div>
+            </article>
+          </main>
 
           <nav
             aria-label="Project navigation"
-            className="mt-20 flex flex-col gap-4 border-t border-neutral-300 pt-10 sm:flex-row sm:items-center sm:justify-between"
+            className="mt-10 flex flex-col gap-3 border-t border-black/10 pt-6 sm:mt-14 sm:flex-row sm:items-center sm:justify-between sm:pt-8"
           >
-            <div>
-              {previousProject ? (
-                <Link
-                  href={`/projects/${previousProject.id}`}
-                  className="inline-flex flex-col rounded-2xl border border-neutral-200 bg-white px-5 py-3 text-sm transition-colors hover:border-neutral-900"
-                >
-                  <span className="font-mono text-xs uppercase tracking-wider text-neutral-600">
-                    ← Previous project
-                  </span>
-                  <span className="mt-1 font-bold text-neutral-950">
-                    {previousProject.title}
-                  </span>
-                </Link>
-              ) : (
-                <Link
-                  href="/#work"
-                  className="text-sm font-bold underline underline-offset-4 hover:text-black"
-                >
-                  ← Back to all projects
-                </Link>
-              )}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4">
+            {previousProject ? (
               <Link
-                href="/#work"
-                className="text-sm font-semibold text-neutral-700 underline underline-offset-4 hover:text-black"
+                href={`/projects/${previousProject.id}`}
+                className="group inline-flex min-h-[44px] items-center justify-between gap-3 rounded-full border border-black/10 px-4 py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:border-black hover:text-black sm:max-w-[48%] sm:justify-start"
               >
-                All projects
+                <ArrowLeft
+                  className="size-4 shrink-0 transition-transform duration-200 group-hover:-translate-x-0.5"
+                  aria-hidden="true"
+                />
+                <span className="truncate">{previousProject.title}</span>
               </Link>
-              {nextProject && (
-                <Link
-                  href={`/projects/${nextProject.id}`}
-                  className="inline-flex flex-col rounded-2xl border border-neutral-200 bg-white px-5 py-3 text-right text-sm transition-colors hover:border-neutral-900"
-                >
-                  <span className="font-mono text-xs uppercase tracking-wider text-neutral-600">
-                    Next project →
-                  </span>
-                  <span className="mt-1 font-bold text-neutral-950">
-                    {nextProject.title}
-                  </span>
-                </Link>
-              )}
-            </div>
+            ) : (
+              <span className="hidden sm:block" />
+            )}
+
+            {nextProject && (
+              <Link
+                href={`/projects/${nextProject.id}`}
+                className="group inline-flex min-h-[44px] items-center justify-between gap-3 rounded-full border border-black/10 px-4 py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:border-black hover:text-black sm:max-w-[48%] sm:justify-end"
+              >
+                <span className="truncate">{nextProject.title}</span>
+                <ArrowRight
+                  className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            )}
           </nav>
-        </article>
-      </main>
-    </ProfileShell>
+        </div>
+      </div>
+    </div>
   );
 }

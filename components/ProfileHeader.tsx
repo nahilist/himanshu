@@ -11,20 +11,20 @@ const links = [
 export function ProfileHeader() {
   return (
     <header className="border-b border-neutral-200 bg-[#f7f7f5]">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3.5 sm:px-8 sm:py-5">
         <Link
           href="/"
-          className="rounded-sm text-xl font-black tracking-[-0.05em] text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
+          className="shrink-0 rounded-sm text-lg font-black tracking-[-0.05em] text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950 sm:text-xl"
           aria-label={`${SITE.personName} (${SITE.name}) home`}
         >
           Himanshu
         </Link>
         <nav aria-label="Primary navigation">
-          <ul className="flex items-center gap-4 text-sm font-semibold text-neutral-800 sm:gap-7">
+          <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-neutral-800 sm:gap-7 sm:text-sm">
             {links.map(([label, href]) => (
               <li key={href}>
                 <Link
-                  className="rounded-sm py-1 underline-offset-4 hover:text-black hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
+                  className="inline-flex rounded-sm py-1.5 underline-offset-4 hover:text-black hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
                   href={href}
                 >
                   {label}
