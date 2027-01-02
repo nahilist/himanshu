@@ -24,9 +24,9 @@ const STARTER_PROMPTS = [
 ] as const;
 
 function renderMessageText(text: string) {
-  return text.split(/(https?:\/\/[^\s]+)/g).map((part, index) => {
-    if (!part.startsWith("http://") && !part.startsWith("https://")) return part;
-    const match = part.match(/^(https?:\/\/[^\s]+?)([.,!?;:)]*)$/);
+  return text.split(/(https:\/\/[^\s]+)/g).map((part, index) => {
+    if (!part.startsWith("https://")) return part;
+    const match = part.match(/^(https:\/\/[^\s]+?)([.,!?;:)]*)$/);
     const url = match?.[1] ?? part;
     const trailing = match?.[2] ?? "";
     return (

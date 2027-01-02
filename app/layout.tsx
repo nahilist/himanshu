@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/lib/site";
-import { Analytics } from "@vercel/analytics/next";
 import { EdgePortfolioBot } from "@/components/EdgePortfolioBot";
 
 const inter = Inter({
@@ -87,7 +86,6 @@ export default function RootLayout({
       <body className="min-h-full w-full bg-white font-sans text-neutral-900">
         {children}
         <EdgePortfolioBot />
-        <Analytics />
       </body>
     </html>
   );

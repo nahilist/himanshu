@@ -165,7 +165,7 @@ for (const job of JOBS) {
       );
     }
   } finally {
-    fs.unlinkSync(tmpSrc);
+    fs.rmSync(tmpSrc, { force: true });
   }
 
   const unsuffixedPath = path.join(job.dir, `${job.name}.webp`);

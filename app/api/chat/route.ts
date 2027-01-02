@@ -64,6 +64,26 @@ const FREE_MODELS = [
 const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
 const MAX_HISTORY_MESSAGES = 20;
 const MAX_MESSAGE_CHARS = 2000;
+const MAX_BODY_BYTES = 32_768;
+
+const ALLOWED_ORIGINS = new Set(
+  [
+    "https://nahilist.vercel.app",
+    process.env.NEXT_PUBLIC_SITE_URL,
+    ...(process.env.NODE_ENV === "development"
+      ? ["http://localhost:3000", "http://127.0.0.1:3000"]
+      : []),
+  ]
+    .filter((value): value is string => Boolean(value))
+    .map((value) => {
+      try {
+        return new URL(value).origin;
+      } catch {
+        return "";
+      }
+    })
+    .filter(Boolean),
+);
 
 interface IncomingMessage {
   role: "user" | "assistant";
@@ -117,9 +137,30 @@ function extractReply(data: unknown): string {
 }
 
 export async function POST(req: Request) {
+  const fetchSite = req.headers.get("sec-fetch-site");
+  if (fetchSite === "cross-site") {
+    return NextResponse.json({ error: "Forbidden origin." }, { status: 403 });
+  }
+
+  const origin = req.headers.get("origin");
+  if (origin) {
+    const reqOrigin = new URL(req.url).origin;
+    const isAllowed =
+      ALLOWED_ORIGINS.has(origin) ||
+      (fetchSite === "same-origin" && origin === reqOrigin);
+    if (!isAllowed) {
+      return NextResponse.json({ error: "Forbidden origin." }, { status: 403 });
+    }
+  }
+
+  const rawBody = await req.text();
+  if (rawBody.length > MAX_BODY_BYTES) {
+    return NextResponse.json({ error: "Request payload too large." }, { status: 413 });
+  }
+
   let body: unknown;
   try {
-    body = await req.json();
+    body = JSON.parse(rawBody);
   } catch {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
@@ -132,7 +173,7 @@ export async function POST(req: Request) {
   const apiKey = process.env.OPENROUTER_API_KEY?.trim();
   if (!apiKey) {
     return NextResponse.json(
-      { error: "AI assistant is not configured yet (missing OPENROUTER_API_KEY)." },
+      { error: "AI assistant is temporarily unavailable." },
       { status: 500 },
     );
   }
